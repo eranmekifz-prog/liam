@@ -55,14 +55,14 @@ button{font:inherit;cursor:pointer;border:0}
 @media(max-width:850px){.map-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.map-option{min-height:125px;padding:12px}.map-head{align-items:flex-start}.map-footer{align-items:stretch;flex-direction:column}}
 
-</style>
+/* CSS navigation fallback: Battle Royale opens even if its click handler is unavailable */\n#mapSelect:target{display:grid!important}\nbody:has(#mapSelect:target) #menu{display:none!important}\n.mode-link{display:block;text-decoration:none;color:inherit}\n</style>
 </head>
 <body>
 <div id="menu"><div class="menu-card">
 <div class="eyebrow">ONLINE ARENA • SEASON 01</div><div class="logo">LIAM<span>.</span><br>ARENA</div>
 <p class="sub">Enter the arena. Grab your weapon, outplay your opponents and prove you belong at the top. Choose your battle mode.</p>
 <div class="modes">
-<button class="mode" onclick="openMapSelect()"><span class="emoji">☄️</span><strong>BATTLE ROYALE</strong><small>Survive the arena. Fight bots, collect ammo and stay inside the shrinking safe zone.</small></button>
+<a class="mode mode-link" href="#mapSelect" id="battleRoyaleEntry"><span class="emoji">☄️</span><strong>BATTLE ROYALE</strong><small>Survive the arena. Fight bots, collect ammo and stay inside the shrinking safe zone.</small></a>
 <button class="mode" onclick="openDuelLobby()"><span class="emoji">⚔️</span><strong>DUELS</strong><small>Open your equipment lobby, invite friends to 1v1 or team battles.</small></button>
 </div>
 <div class="hint">WASD / ARROWS — MOVE &nbsp; • &nbsp; MOUSE — AIM &nbsp; • &nbsp; CLICK / SPACE — SHOOT<br>R — RESTART &nbsp; • &nbsp; ESC — MENU</div>
@@ -126,10 +126,10 @@ const maps={jungle:{name:'JUNGLE RUINS',bg:'#183326',grid:'#b8e6a00c',obstacle:'
 const rand=(a,b)=>Math.random()*(b-a)+a,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);W=innerWidth;H=innerHeight;if(player){player.x=Math.min(W-30,Math.max(30,player.x));player.y=Math.min(H-30,Math.max(30,player.y));}}
 addEventListener('resize',resize);resize();
-function openMapSelect(){document.getElementById('menu').style.display='none';document.getElementById('mapSelect').style.display='grid';}
-function closeMapSelect(){document.getElementById('mapSelect').style.display='none';document.getElementById('menu').style.display='grid';}
+function openMapSelect(){location.hash='mapSelect';document.getElementById('menu').style.display='none';document.getElementById('mapSelect').style.display='grid';}
+function closeMapSelect(){document.getElementById('mapSelect').style.display='none';document.getElementById('menu').style.display='grid';if(location.hash==='#mapSelect')history.replaceState(null,'',location.pathname+location.search);}
 function chooseMap(id,el){selectedMap=id;document.querySelectorAll('.map-option').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('mapInfo').textContent='Selected: '+maps[id].name+' • 11 AI opponents • shrinking safe zone';}
-function dropIntoBattle(){document.getElementById('mapSelect').style.display='none';startGame('br',selectedMap);}
+function dropIntoBattle(){if(!maps[selectedMap])selectedMap='jungle';document.getElementById('mapSelect').style.display='none';if(location.hash==='#mapSelect')history.replaceState(null,'',location.pathname+location.search);startGame('br',selectedMap);}
 function openDuelLobby(){document.getElementById('menu').style.display='none';document.getElementById('duelLobby').style.display='grid';}
 function closeDuelLobby(){document.getElementById('duelLobby').style.display='none';document.getElementById('menu').style.display='grid';}
 function selectWeapon(w,el){selectedWeapon=w;document.querySelectorAll('.weapon-card').forEach(x=>x.classList.remove('active'));el.classList.add('active');const labels={rifle:'Assault Rifle — balanced fire rate and damage',shotgun:'Shotgun — heavy close-range damage',sniper:'Sniper — precision and powerful shots'};document.getElementById('weaponInfo').textContent='Selected: '+labels[w];}

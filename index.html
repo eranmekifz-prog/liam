@@ -42,7 +42,7 @@ button{font:inherit;cursor:pointer;border:0}
 #mobile{position:absolute;inset:auto 0 20px;display:none;justify-content:space-between;padding:0 20px;pointer-events:none}
 .pad{pointer-events:auto;display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px);gap:4px}.pad button,.fire{background:#152333bb;color:white;border:1px solid #ffffff44;border-radius:12px;font-weight:900;touch-action:none}.pad button{font-size:18px}.fire{pointer-events:auto;width:76px;height:76px;border-radius:50%;align-self:end;background:#c7ff54;color:#10170a;font-weight:1000}
 #result{position:absolute;inset:0;display:none;place-items:center;background:#05090bc9;backdrop-filter:blur(7px);pointer-events:auto}
-.result-card{text-align:center;background:#121d29;border:1px solid #ffffff22;border-radius:22px;padding:35px;width:min(390px,90vw)}.result-card h2{font-size:38px;margin:8px 0}.result-card p{color:#9eacbb}.primary{background:var(--lime);color:#10170a;padding:14px 24px;border-radius:10px;font-weight:1000;margin-top:14px;width:100%}
+.result-card{text-align:center;background:#121d29;border:1px solid #ffffff22;border-radius:22px;padding:35px;width:min(390px,90vw)}.result-card h2{font-size:38px;margin:8px 0}.result-card p{color:#9eacbb}.primary{background:var(--lime);color:#10170a;padding:14px 24px;border-radius:10px;font-weight:1000;margin-top:14px;width:100%;border:0;cursor:pointer}
 @media(max-width:600px){.modes{grid-template-columns:1fr}.mode{min-height:110px;padding:14px}.logo{letter-spacing:-3px}.sub{margin-bottom:18px}.menu-card{padding:25px}.hud{padding:10px}.hudbox{padding:8px 10px;min-width:95px}.value{font-size:17px}.healthbar{width:90px}#mobile{display:flex}}
  
 #mapSelect{position:fixed;inset:0;z-index:9;display:none;place-items:center;padding:20px;overflow:auto;background:linear-gradient(135deg,#05090de8,#101d2beF),url('image_2eca853c.jpg') center/cover}
@@ -85,7 +85,7 @@ body:has(#mapSelect:target) #menu{display:none!important}
 <button class="map-option" data-map="temple" onclick="chooseMap('temple',this)"><span class="map-emoji">🏛️</span><b>ANCIENT TEMPLE</b><small>Overgrown ruins and old pillars</small></button>
 <button class="map-option" data-map="base" onclick="chooseMap('base',this)"><span class="map-emoji">🪖</span><b>MILITARY BASE</b><small>Training grounds and metal cover</small></button>
 </div>
-<div class="map-footer"><div class="map-info" id="mapInfo">Selected: Jungle Ruins • 11 AI opponents • shrinking safe zone</div><button class="primary" id="dropBattleButton" type="button" style="max-width:300px;margin:0">DROP INTO BATTLE ↗</button></div>
+<div class="map-footer"><div class="map-info" id="mapInfo">Selected: Jungle Ruins • 11 AI opponents • shrinking safe zone</div><a class="primary" id="dropBattleButton" href="?startBattle=1&amp;map=jungle" style="max-width:300px;margin:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center">DROP INTO BATTLE ↗</a></div>
 </div></div>
 <div id="duelLobby"><div class="lobby-card">
   <div class="lobby-head"><div><div class="eyebrow">LIAM ARENA • DUEL HQ</div><div class="lobby-title">DUEL LOBBY</div><p class="lobby-sub">Choose your gear, pick a battle and invite your squad.</p></div><button class="hudbutton" onclick="closeDuelLobby()">✕ BACK</button></div>
@@ -134,7 +134,7 @@ function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=inn
 addEventListener('resize',resize);resize();
 function openMapSelect(){location.hash='mapSelect';document.getElementById('menu').style.display='none';document.getElementById('mapSelect').style.display='grid';}
 function closeMapSelect(){document.getElementById('mapSelect').style.display='none';document.getElementById('menu').style.display='grid';if(location.hash==='#mapSelect')history.replaceState(null,'',location.pathname+location.search);}
-function chooseMap(id,el){selectedMap=id;document.querySelectorAll('.map-option').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('mapInfo').textContent='Selected: '+maps[id].name+' • 10 supply crates • 3 weapons • shrinking safe zone';}
+function chooseMap(id,el){selectedMap=id;document.querySelectorAll('.map-option').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('mapInfo').textContent='Selected: '+maps[id].name+' • 10 supply crates • 3 weapons • shrinking safe zone';document.getElementById('dropBattleButton').href='?startBattle=1&map='+encodeURIComponent(id);}
 function dropIntoBattle(){try{if(!maps[selectedMap])selectedMap='jungle';startGame('br',selectedMap);document.getElementById('mapSelect').style.display='none';if(location.hash==='#mapSelect')history.replaceState(null,'',location.pathname+location.search);}catch(err){running=false;document.getElementById('mapInfo').textContent='Could not start the match: '+(err?.message||err);console.error('Battle start failed',err);}}
 function openDuelLobby(){document.getElementById('menu').style.display='none';document.getElementById('duelLobby').style.display='grid';}
 function closeDuelLobby(){document.getElementById('duelLobby').style.display='none';document.getElementById('menu').style.display='grid';}
@@ -178,6 +178,7 @@ addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 canvas.addEventListener('mousemove',e=>{let r=canvas.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
 canvas.addEventListener('mousedown',()=>mouse.down=true);addEventListener('mouseup',()=>mouse.down=false);
 document.querySelectorAll('[data-key]').forEach(b=>{let k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
-document.getElementById('dropBattleButton').addEventListener('click',e=>{e.preventDefault();dropIntoBattle()});
+// The battle button is a real navigation link. This click handler is intentionally not required.
 document.getElementById('fireBtn').addEventListener('pointerdown',e=>{e.preventDefault();mouse.down=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>document.getElementById('fireBtn').addEventListener(ev,()=>mouse.down=false));
+const launchParams=new URLSearchParams(location.search);if(launchParams.get('startBattle')==='1'){const requestedMap=launchParams.get('map');if(maps[requestedMap])selectedMap=requestedMap;try{startGame('br',selectedMap);}catch(err){console.error('Battle launch failed',err);document.getElementById('mapInfo').textContent='Battle launch failed: '+(err?.message||err);}}
 </script></body></html>

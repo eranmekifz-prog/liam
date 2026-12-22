@@ -44,6 +44,17 @@ button{font:inherit;cursor:pointer;border:0}
 #result{position:absolute;inset:0;display:none;place-items:center;background:#05090bc9;backdrop-filter:blur(7px);pointer-events:auto}
 .result-card{text-align:center;background:#121d29;border:1px solid #ffffff22;border-radius:22px;padding:35px;width:min(390px,90vw)}.result-card h2{font-size:38px;margin:8px 0}.result-card p{color:#9eacbb}.primary{background:var(--lime);color:#10170a;padding:14px 24px;border-radius:10px;font-weight:1000;margin-top:14px;width:100%}
 @media(max-width:600px){.modes{grid-template-columns:1fr}.mode{min-height:110px;padding:14px}.logo{letter-spacing:-3px}.sub{margin-bottom:18px}.menu-card{padding:25px}.hud{padding:10px}.hudbox{padding:8px 10px;min-width:95px}.value{font-size:17px}.healthbar{width:90px}#mobile{display:flex}}
+ 
+#mapSelect{position:fixed;inset:0;z-index:9;display:none;place-items:center;padding:20px;overflow:auto;background:linear-gradient(135deg,#05090de8,#101d2beF),url('image_2eca853c.jpg') center/cover}
+.map-card{width:min(1080px,100%);max-height:94vh;overflow:auto;padding:clamp(20px,4vw,38px);border:1px solid #ffffff25;border-radius:24px;background:#0c1522f5;box-shadow:0 25px 90px #000b}
+.map-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.map-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.map-option{min-height:142px;text-align:left;padding:15px;border-radius:15px;border:1px solid #ffffff22;background:linear-gradient(145deg,#26394b,#111b28);color:#fff;transition:.18s;position:relative;overflow:hidden}
+.map-option:hover,.map-option.active{transform:translateY(-3px);border-color:var(--lime);box-shadow:0 0 0 1px #c7ff5440,inset 0 0 30px #c7ff5410}
+.map-option .map-emoji{font-size:34px;display:block;margin-bottom:10px}.map-option b{display:block;font-size:15px}.map-option small{display:block;color:#a8b7c7;margin-top:5px;line-height:1.35}
+.map-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px}.map-info{color:#9eacbb;font-size:13px;line-height:1.5}
+@media(max-width:850px){.map-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.map-option{min-height:125px;padding:12px}.map-head{align-items:flex-start}.map-footer{align-items:stretch;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -51,10 +62,26 @@ button{font:inherit;cursor:pointer;border:0}
 <div class="eyebrow">ONLINE ARENA • SEASON 01</div><div class="logo">LIAM<span>.</span><br>ARENA</div>
 <p class="sub">Enter the arena. Grab your weapon, outplay your opponents and prove you belong at the top. Choose your battle mode.</p>
 <div class="modes">
-<button class="mode" onclick="startGame('br')"><span class="emoji">☄️</span><strong>BATTLE ROYALE</strong><small>Survive the arena. Fight bots, collect ammo and stay inside the shrinking safe zone.</small></button>
+<button class="mode" onclick="openMapSelect()"><span class="emoji">☄️</span><strong>BATTLE ROYALE</strong><small>Survive the arena. Fight bots, collect ammo and stay inside the shrinking safe zone.</small></button>
 <button class="mode" onclick="openDuelLobby()"><span class="emoji">⚔️</span><strong>DUELS</strong><small>Open your equipment lobby, invite friends to 1v1 or team battles.</small></button>
 </div>
 <div class="hint">WASD / ARROWS — MOVE &nbsp; • &nbsp; MOUSE — AIM &nbsp; • &nbsp; CLICK / SPACE — SHOOT<br>R — RESTART &nbsp; • &nbsp; ESC — MENU</div>
+</div></div>
+<div id="mapSelect"><div class="map-card">
+<div class="map-head"><div><div class="eyebrow">LIAM ARENA • BATTLE ROYALE</div><div class="lobby-title">CHOOSE YOUR MAP</div><p class="lobby-sub">Pick a battlefield. Then drop in against 11 AI opponents.</p></div><button class="hudbutton" onclick="closeMapSelect()">✕ BACK</button></div>
+<div class="map-grid" id="mapGrid">
+<button class="map-option active" data-map="jungle" onclick="chooseMap('jungle',this)"><span class="map-emoji">🌴</span><b>JUNGLE RUINS</b><small>Dense jungle, ancient stone and wild plants</small></button>
+<button class="map-option" data-map="desert" onclick="chooseMap('desert',this)"><span class="map-emoji">🏜️</span><b>GOLDEN DESERT</b><small>Hot dunes and rocky outcrops</small></button>
+<button class="map-option" data-map="snow" onclick="chooseMap('snow',this)"><span class="map-emoji">❄️</span><b>FROST PEAK</b><small>Frozen ground and icy cliffs</small></button>
+<button class="map-option" data-map="volcano" onclick="chooseMap('volcano',this)"><span class="map-emoji">🌋</span><b>VOLCANO CORE</b><small>Black rock and glowing lava</small></button>
+<button class="map-option" data-map="city" onclick="chooseMap('city',this)"><span class="map-emoji">🌃</span><b>NEON CITY</b><small>Dark streets and electric lights</small></button>
+<button class="map-option" data-map="forest" onclick="chooseMap('forest',this)"><span class="map-emoji">🌲</span><b>SHADOW FOREST</b><small>Deep woods and mysterious clearings</small></button>
+<button class="map-option" data-map="island" onclick="chooseMap('island',this)"><span class="map-emoji">🏝️</span><b>LOST ISLAND</b><small>Tropical coast and sandy paths</small></button>
+<button class="map-option" data-map="canyon" onclick="chooseMap('canyon',this)"><span class="map-emoji">🪨</span><b>RED CANYON</b><small>Red cliffs and dusty terrain</small></button>
+<button class="map-option" data-map="temple" onclick="chooseMap('temple',this)"><span class="map-emoji">🏛️</span><b>ANCIENT TEMPLE</b><small>Overgrown ruins and old pillars</small></button>
+<button class="map-option" data-map="基地" onclick="chooseMap('base',this)"><span class="map-emoji">🪖</span><b>MILITARY BASE</b><small>Training grounds and metal cover</small></button>
+</div>
+<div class="map-footer"><div class="map-info" id="mapInfo">Selected: Jungle Ruins • 11 AI opponents • shrinking safe zone</div><button class="primary" style="max-width:300px;margin:0" onclick="dropIntoBattle()">DROP INTO BATTLE ↗</button></div>
 </div></div>
 <div id="duelLobby"><div class="lobby-card">
   <div class="lobby-head"><div><div class="eyebrow">LIAM ARENA • DUEL HQ</div><div class="lobby-title">DUEL LOBBY</div><p class="lobby-sub">Choose your gear, pick a battle and invite your squad.</p></div><button class="hudbutton" onclick="closeDuelLobby()">✕ BACK</button></div>
@@ -86,7 +113,7 @@ button{font:inherit;cursor:pointer;border:0}
 <div class="hudbox"><div class="label">HEALTH</div><div class="value" id="healthText">100</div><div class="healthbar"><div class="healthfill" id="healthFill"></div></div></div>
 <div class="hudbox"><div class="label">AMMO</div><div class="value"><span class="lime" id="ammo">24</span> <span style="font-size:13px;color:#8b9aaa">/ ∞</span></div></div>
 <div class="hudbox"><div class="label">ELIMINATIONS</div><div class="value" id="kills">0</div></div></div>
-<div id="topright"><div class="hudbox"><div class="label">MODE</div><div class="value" id="modeName">BATTLE ROYALE</div></div><button class="hudbutton" onclick="toMenu()">MENU ✕</button></div></div>
+<div id="topright"><div class="hudbox"><div class="label">MODE • MAP</div><div class="value" id="modeName">BATTLE ROYALE</div><div class="label" id="mapNameHud">JUNGLE RUINS</div></div><button class="hudbutton" onclick="toMenu()">MENU ✕</button></div></div>
 <div id="centerMsg">FIGHT TO SURVIVE</div>
 <div id="mobile"><div class="pad"><span></span><button data-key="w">▲</button><span></span><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div><button class="fire" id="fireBtn">FIRE</button></div>
 <div id="result"><div class="result-card"><div class="eyebrow">MATCH COMPLETE</div><h2 id="resultTitle">VICTORY</h2><p id="resultText">You dominated the arena.</p><button class="primary" onclick="restart()">PLAY AGAIN</button><button class="hudbutton" style="width:100%;margin-top:9px" onclick="toMenu()">MAIN MENU</button></div></div>
@@ -94,10 +121,15 @@ button{font:inherit;cursor:pointer;border:0}
 <script>
 const canvas=document.getElementById('arena'),ctx=canvas.getContext('2d');
 let W=0,H=0,player,bots=[],bullets=[],loot=[],keys={},mouse={x:0,y:0,down:false},mode='br',running=false,kills=0,ammo=24,zone,frame=0,lastShot=0,raf;
-let selectedWeapon='rifle',selectedBattle='1v1',inviteRoom='';
+let selectedWeapon='rifle',selectedBattle='1v1',inviteRoom='',selectedMap='jungle';
+const maps={jungle:{name:'JUNGLE RUINS',bg:'#183326',grid:'#b8e6a00c',obstacle:'#31543b',accent:'#79b85a',kind:'tree'},desert:{name:'GOLDEN DESERT',bg:'#6b4a27',grid:'#f5d28a12',obstacle:'#a87943',accent:'#f3c66a',kind:'dune'},snow:{name:'FROST PEAK',bg:'#c7d8e3',grid:'#ffffff55',obstacle:'#7893a8',accent:'#e8f7ff',kind:'ice'},volcano:{name:'VOLCANO CORE',bg:'#251b1b',grid:'#ff7b3210',obstacle:'#49302a',accent:'#ff6a32',kind:'lava'},city:{name:'NEON CITY',bg:'#11172b',grid:'#43d9ff18',obstacle:'#26354f',accent:'#42d9ff',kind:'city'},forest:{name:'SHADOW FOREST',bg:'#101f1b',grid:'#a2c89a0d',obstacle:'#29483b',accent:'#76a77a',kind:'tree'},island:{name:'LOST ISLAND',bg:'#b99b62',grid:'#fff2c01c',obstacle:'#377b65',accent:'#4ed4c1',kind:'palm'},canyon:{name:'RED CANYON',bg:'#754333',grid:'#ffd0a00e',obstacle:'#a75e43',accent:'#e99a63',kind:'rock'},temple:{name:'ANCIENT TEMPLE',bg:'#354536',grid:'#d4d1a018',obstacle:'#77745a',accent:'#c5bd79',kind:'pillar'},base:{name:'MILITARY BASE',bg:'#303b39',grid:'#d7e0d20d',obstacle:'#59665e',accent:'#b9c98c',kind:'crate'}}};
 const rand=(a,b)=>Math.random()*(b-a)+a,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);W=innerWidth;H=innerHeight;if(player){player.x=Math.min(W-30,Math.max(30,player.x));player.y=Math.min(H-30,Math.max(30,player.y));}}
 addEventListener('resize',resize);resize();
+function openMapSelect(){document.getElementById('menu').style.display='none';document.getElementById('mapSelect').style.display='grid';}
+function closeMapSelect(){document.getElementById('mapSelect').style.display='none';document.getElementById('menu').style.display='grid';}
+function chooseMap(id,el){selectedMap=id;document.querySelectorAll('.map-option').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('mapInfo').textContent='Selected: '+maps[id].name+' • 11 AI opponents • shrinking safe zone';}
+function dropIntoBattle(){document.getElementById('mapSelect').style.display='none';startGame('br',selectedMap);}
 function openDuelLobby(){document.getElementById('menu').style.display='none';document.getElementById('duelLobby').style.display='grid';}
 function closeDuelLobby(){document.getElementById('duelLobby').style.display='none';document.getElementById('menu').style.display='grid';}
 function selectWeapon(w,el){selectedWeapon=w;document.querySelectorAll('.weapon-card').forEach(x=>x.classList.remove('active'));el.classList.add('active');const labels={rifle:'Assault Rifle — balanced fire rate and damage',shotgun:'Shotgun — heavy close-range damage',sniper:'Sniper — precision and powerful shots'};document.getElementById('weaponInfo').textContent='Selected: '+labels[w];}
@@ -105,8 +137,8 @@ function selectBattle(b,el){selectedBattle=b;document.querySelectorAll('#battleC
 function makeInvite(){if(!inviteRoom)inviteRoom=Math.random().toString(36).slice(2,8).toUpperCase();return location.href.split('?')[0]+'?room='+inviteRoom+'&mode='+selectedBattle;}
 async function inviteFriend(){const url=makeInvite(),name=document.getElementById('friendName').value.trim();const msg=(name?name+', ':'')+'Join my LIAM ARENA '+selectedBattle+' match! Room: '+inviteRoom+' — '+url;try{if(navigator.share)await navigator.share({title:'LIAM ARENA invite',text:msg,url});else if(navigator.clipboard){await navigator.clipboard.writeText(msg);document.getElementById('inviteStatus').textContent='Invite copied! Room code: '+inviteRoom;}else{document.getElementById('inviteStatus').textContent='Room code: '+inviteRoom+' • '+url;}}catch(e){document.getElementById('inviteStatus').textContent='Room code: '+inviteRoom+' • '+url;} }
 function startPracticeDuel(){document.getElementById('duelLobby').style.display='none';startGame('duel');}
-function startGame(m){mode=m;document.getElementById('menu').style.display='none';document.getElementById('game').style.display='block';document.getElementById('result').style.display='none';resetGame();running=true;cancelAnimationFrame(raf);loop()}
-function resetGame(){kills=0;ammo=24;frame=0;bullets=[];loot=[];player={x:W/2,y:H/2,r:13,hp:100,speed:3.1,angle:0,fire:0,alive:true};let count=mode==='br'?11:1;bots=Array.from({length:count},(_,i)=>({x:rand(45,W-45),y:rand(45,H-45),r:12,hp:mode==='duel'?130:75,speed:rand(1.15,1.65),angle:0,fire:rand(25,100),alive:true,ai:rand(0,6.28),color:['#ff6262','#ffad4d','#bc83ff','#53d7d0'][i%4]}));zone={x:W/2,y:H/2,r:Math.min(W,H)*.47};updateHud();document.getElementById('modeName').textContent=mode==='br'?'BATTLE ROYALE':'DUELS';document.getElementById('centerMsg').textContent=mode==='br'?'BE THE LAST ONE STANDING':'DEFEAT YOUR OPPONENT'}
+function startGame(m,mapId){mode=m;if(m==='br'&&mapId)selectedMap=mapId;document.getElementById('menu').style.display='none';document.getElementById('game').style.display='block';document.getElementById('result').style.display='none';resetGame();running=true;cancelAnimationFrame(raf);loop()}
+function resetGame(){kills=0;ammo=24;frame=0;bullets=[];loot=[];player={x:W/2,y:H/2,r:13,hp:100,speed:3.1,angle:0,fire:0,alive:true};let count=mode==='br'?11:1;bots=Array.from({length:count},(_,i)=>({x:rand(45,W-45),y:rand(45,H-45),r:12,hp:mode==='duel'?130:75,speed:rand(1.15,1.65),angle:0,fire:rand(25,100),alive:true,ai:rand(0,6.28),color:['#ff6262','#ffad4d','#bc83ff','#53d7d0'][i%4]}));zone={x:W/2,y:H/2,r:Math.min(W,H)*.47};updateHud();document.getElementById('modeName').textContent=mode==='br'?'BATTLE ROYALE':'DUELS';document.getElementById('mapNameHud').textContent=mode==='br'?maps[selectedMap].name:'';document.getElementById('centerMsg').textContent=mode==='br'?'BE THE LAST ONE STANDING • 11 BOTS':'DEFEAT YOUR OPPONENT'}
 function updateHud(){document.getElementById('healthText').textContent=Math.max(0,Math.ceil(player.hp));document.getElementById('healthFill').style.width=Math.max(0,player.hp)+'%';document.getElementById('ammo').textContent=ammo;document.getElementById('kills').textContent=kills}
 function shoot(who,angle,enemy=false){if(who===player){if(ammo<=0)return;ammo--;}bullets.push({x:who.x+Math.cos(angle)*17,y:who.y+Math.sin(angle)*17,vx:Math.cos(angle)*8.8,vy:Math.sin(angle)*8.8,life:70,owner:who,enemy});}
 function move(p,dx,dy){let l=Math.hypot(dx,dy)||1;p.x=Math.max(18,Math.min(W-18,p.x+dx/l*p.speed));p.y=Math.max(18,Math.min(H-18,p.y+dy/l*p.speed))}
@@ -121,13 +153,13 @@ if(mode==='br'&&Math.hypot(player.x-zone.x,player.y-zone.y)>zone.r){player.hp-=.
 drawZone();drawLoot();bots.forEach(drawFighter);drawFighter(player,true);drawBullets();
 if(player.hp<=0)endGame(false);else if(bots.every(b=>!b.alive))endGame(true);
 if(frame%30===0)updateHud();raf=requestAnimationFrame(loop)}
-function drawWorld(){ctx.fillStyle='#101a25';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#ffffff0a';ctx.lineWidth=1;for(let x=0;x<W;x+=42){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=42){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}for(let i=0;i<12;i++){let x=(i*173+80)%W,y=(i*239+110)%H;ctx.fillStyle='#243344';ctx.fillRect(x,y,34,34);ctx.strokeStyle='#52677a55';ctx.strokeRect(x,y,34,34)}}
+function drawWorld(){const theme=maps[selectedMap]||maps.jungle;ctx.fillStyle=theme.bg;ctx.fillRect(0,0,W,H);ctx.strokeStyle=theme.grid;ctx.lineWidth=1;for(let x=0;x<W;x+=42){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=42){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}for(let i=0;i<12;i++){let x=(i*173+80)%W,y=(i*239+110)%H;ctx.fillStyle=theme.obstacle;ctx.fillRect(x,y,34,34);ctx.strokeStyle=theme.accent+'88';ctx.strokeRect(x,y,34,34);if(theme.kind==='tree'||theme.kind==='palm'){ctx.fillStyle=theme.accent;ctx.beginPath();ctx.arc(x+17,y+17,13,0,Math.PI*2);ctx.fill()}else if(theme.kind==='lava'){ctx.fillStyle='#ff6a32';ctx.fillRect(x+7,y+7,20,5)}else if(theme.kind==='city'||theme.kind==='base'){ctx.fillStyle=theme.accent;ctx.fillRect(x+5,y+5,5,5);ctx.fillRect(x+24,y+5,5,5)}else{ctx.fillStyle=theme.accent+'99';ctx.fillRect(x+5,y+5,24,4)}}}
 function drawZone(){if(mode!=='br')return;ctx.save();ctx.fillStyle='#ff44551a';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(zone.x,zone.y,zone.r,0,Math.PI*2);ctx.fill();ctx.restore();ctx.beginPath();ctx.arc(zone.x,zone.y,zone.r,0,Math.PI*2);ctx.strokeStyle='#c7ff54';ctx.lineWidth=3;ctx.setLineDash([10,9]);ctx.stroke();ctx.setLineDash([])}
 function drawFighter(p,isPlayer=false){if(!p.alive)return;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.fillStyle='#080c12';ctx.fillRect(1,-4,23,8);ctx.fillStyle=isPlayer?'#c7ff54':p.color;ctx.beginPath();ctx.arc(0,0,p.r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#101820';ctx.beginPath();ctx.arc(4,-4,3,0,Math.PI*2);ctx.fill();ctx.restore();if(!isPlayer){ctx.fillStyle='#0009';ctx.fillRect(p.x-15,p.y-22,30,4);ctx.fillStyle='#ff6464';ctx.fillRect(p.x-15,p.y-22,30*Math.max(0,p.hp)/(mode==='duel'?130:75),4)}}
 function drawBullets(){bullets.forEach(b=>{ctx.fillStyle=b.owner===player?'#eaffad':'#ffb1a0';ctx.beginPath();ctx.arc(b.x,b.y,3,0,Math.PI*2);ctx.fill()})}
 function drawLoot(){loot.forEach(l=>{ctx.fillStyle='#c7ff54';ctx.beginPath();ctx.arc(l.x,l.y,8,0,Math.PI*2);ctx.fill();ctx.fillStyle='#10170a';ctx.font='bold 10px Arial';ctx.fillText('+',l.x-3,l.y+4)})}
 function endGame(win){if(!running)return;running=false;document.getElementById('result').style.display='grid';document.getElementById('resultTitle').textContent=win?'VICTORY':'ELIMINATED';document.getElementById('resultTitle').style.color=win?'#c7ff54':'#ff6262';document.getElementById('resultText').textContent=win?'You own this arena. Eliminations: '+kills:'Good fight. Eliminations: '+kills+'. Jump back in and try again.'}
-function restart(){startGame(mode)}function toMenu(){running=false;cancelAnimationFrame(raf);document.getElementById('game').style.display='none';document.getElementById('menu').style.display='grid'}
+function restart(){startGame(mode,selectedMap)}function toMenu(){running=false;cancelAnimationFrame(raf);document.getElementById('game').style.display='none';document.getElementById('mapSelect').style.display='none';document.getElementById('menu').style.display='grid'}
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key.toLowerCase()==='r'&&document.getElementById('game').style.display==='block')restart();if(e.key==='Escape')toMenu()});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 canvas.addEventListener('mousemove',e=>{let r=canvas.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
